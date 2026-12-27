@@ -11,9 +11,9 @@ const SITE_CONFIG = {
     en: "TALA",
     ar: "تالا",
   },
-  // Numéro WhatsApp fictif à remplacer plus tard (format international sans + ni espaces)
-  whatsappNumber: "212648219305",
-  displayPhone: "+212 6 48 21 93 05",
+  // Numéro WhatsApp des commandes (format international sans + ni espaces)
+  whatsappNumber: "212612450550",
+  displayPhone: "+212 6 12 45 05 50",
   instagram: "@tala.living",
   email: "bonjour@tala-living.ma",
   currency: {
