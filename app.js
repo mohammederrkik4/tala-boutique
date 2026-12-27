@@ -350,26 +350,37 @@
     const { items, subtotal, shipping, total, isFreeShipping } = getCartTotals();
     const cust = readCustomerInputs();
     const ref = `TL-${String(Math.floor(1000 + Math.random() * 9000))}`;
+    const isAr = state.lang === "ar";
+    const RLM = isAr ? "\u200F" : "";
+    const LRM = "\u200E";
+
+    const refText = isAr ? `${LRM}#${ref}${LRM}` : `#${ref}`;
+    const phoneText = isAr ? `${LRM}${cust.phone}${LRM}` : cust.phone;
+
+    const itemLines = items.map(({ product, qty, lineTotal }) => {
+      if (isAr) {
+        return `${RLM}• ${product.name.ar} (${t("modalQty")}: ${qty}) — ${formatPrice(lineTotal)}`;
+      }
+      return `• ${qty}x ${product.name[state.lang]} — ${formatPrice(lineTotal)}`;
+    });
+
     const lines = [
-      `${t("msgGreeting")}`,
-      `${t("msgOrderRef")}: #${ref}`,
+      `${RLM}${t("msgGreeting")}`,
+      `${RLM}${t("msgOrderRef")}: ${refText}`,
       `────────────────────`,
-      ...items.map(
-        ({ product, qty, lineTotal }) =>
-          `• ${qty}x ${product.name[state.lang]} — ${formatPrice(lineTotal)}`
-      ),
+      ...itemLines,
       `────────────────────`,
-      `${t("msgSubtotal")}: ${formatPrice(subtotal)}`,
-      `${t("msgShipping")}: ${isFreeShipping ? t("shippingFree") : formatPrice(shipping)}`,
-      `*${t("msgTotal")}: ${formatPrice(total)}*`,
+      `${RLM}${t("msgSubtotal")}: ${formatPrice(subtotal)}`,
+      `${RLM}${t("msgShipping")}: ${isFreeShipping ? t("shippingFree") : formatPrice(shipping)}`,
+      `${RLM}*${t("msgTotal")}: ${formatPrice(total)}*`,
       ``,
-      `📍 ${t("msgCustomer")}:`,
-      `${t("msgName")}: ${cust.name}`,
-      `${t("msgPhone")}: ${cust.phone}`,
-      `${t("msgCity")}: ${cust.city}`,
+      `${RLM}📍 ${t("msgCustomer")}:`,
+      `${RLM}${t("msgName")}: ${cust.name}`,
+      `${RLM}${t("msgPhone")}: ${phoneText}`,
+      `${RLM}${t("msgCity")}: ${cust.city}`,
     ];
     if (cust.address) {
-      lines.push(`${t("msgAddress")}: ${cust.address}`);
+      lines.push(`${RLM}${t("msgAddress")}: ${cust.address}`);
     }
     return lines.join("\n");
   }
@@ -466,7 +477,10 @@
   function populateCities() {
     const dl = $("#moroccoCities");
     if (!dl) return;
-    dl.innerHTML = SITE_CONFIG.cityExamples
+    const cities = Array.isArray(SITE_CONFIG.cityExamples)
+      ? SITE_CONFIG.cityExamples
+      : SITE_CONFIG.cityExamples[state.lang] || SITE_CONFIG.cityExamples.fr || [];
+    dl.innerHTML = cities
       .map((c) => `<option value="${escapeHTML(c)}"></option>`)
       .join("");
   }
@@ -476,11 +490,17 @@
     state.lang = lang;
     safeSet(STORAGE_LANG, lang);
     applyDirectionAndLang();
+    populateCities();
     renderFilters();
     renderProducts();
     updateCartUI();
     if (state.modalProductId && $("#productModal").classList.contains("open")) {
       openProductModal(state.modalProductId);
+    }
+    if ($("#msgModal").classList.contains("open") && state.cart.length > 0) {
+      const msg = buildWhatsAppMessage();
+      state.lastWhatsAppMsg = msg;
+      $("#msgPreviewBody").textContent = msg;
     }
   }
 
