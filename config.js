@@ -12,8 +12,8 @@ const SITE_CONFIG = {
     ar: "تالا",
   },
   // Numéro WhatsApp des commandes (format international sans + ni espaces)
-  whatsappNumber: "212612450550",
-  displayPhone: "+212 6 12 45 05 50",
+  whatsappNumber: "212666666666",
+  displayPhone: "+212 6 66 66 66 66",
   instagram: "@tala.living",
   email: "bonjour@tala-living.ma",
   currency: {
