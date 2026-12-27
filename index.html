@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TALA — Boutique Naturelle</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23b55a3c'/%3E%3Cpath d='M16 7c4.5 2.2 8 6.8 8 11.2a8 8 0 0 1-16 0C8 13.8 11.5 9.2 16 7z' fill='none' stroke='%23fcf9f4' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M16 14v11' stroke='%23fcf9f4' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <meta name="description" content="TALA — Maison marocaine d'objets durables en céramique brute, lin lavé et soins naturels." />
+
+  <!-- Editorial & Arabic Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Announcement Bar -->
+  <div class="announcement" id="announcement" data-i18n="announcement"></div>
+
+  <!-- Sticky Header -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" id="brandLink">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3c4 2 7 6 7 10a7 7 0 0 1-14 0c0-4 3-8 7-10z"/>
+            <path d="M12 10v11"/>
+          </svg>
+        </span>
+        <span data-brand>TALA</span>
+      </a>
+
+      <nav class="nav" aria-label="Navigation principale">
+        <a href="#shop" data-i18n="navShop"></a>
+        <a href="#story" data-i18n="navStory"></a>
+        <a href="#how" data-i18n="navHow"></a>
+        <a href="#contact" data-i18n="navContact"></a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn" data-lang="ar">AR</button>
+          <button type="button" class="lang-btn" data-lang="fr">FR</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+
+        <button type="button" class="cart-btn" id="openCartBtn" aria-label="Open cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span class="cart-label-text" data-i18n="cartLabel"></span>
+          <span class="cart-count" id="headerCartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <img src="assets/hero_boutique.jpg" alt="Intérieur naturel beige et terracotta avec vase en argile et branches d'olivier" class="hero-bg" />
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="container">
+        <div class="hero-content">
+          <span class="eyebrow" data-i18n="heroEyebrow"></span>
+          <h1 data-i18n="heroTitle"></h1>
+          <p data-i18n="heroDesc"></p>
+          <div class="hero-actions">
+            <a href="#shop" class="btn btn-primary" data-i18n="heroCtaPrimary"></a>
+            <a href="#how" class="btn btn-ghost-light" data-i18n="heroCtaSecondary"></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust Strip -->
+    <section class="trust-strip" aria-label="Engagements">
+      <div class="container trust-grid">
+        <div class="trust-item">
+          <div class="trust-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="1" y="3" width="15" height="13" rx="2"/>
+              <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/>
+              <circle cx="5.5" cy="18.5" r="2.5"/>
+              <circle cx="18.5" cy="18.5" r="2.5"/>
+            </svg>
+          </div>
+          <div>
+            <strong data-i18n="trust1Title"></strong>
+            <span data-i18n="trust1Desc"></span>
+          </div>
+        </div>
+
+        <div class="trust-item">
+          <div class="trust-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="6" width="20" height="12" rx="2"/>
+              <circle cx="12" cy="12" r="2"/>
+              <path d="M6 12h.01M18 12h.01"/>
+            </svg>
+          </div>
+          <div>
+            <strong data-i18n="trust2Title"></strong>
+            <span data-i18n="trust2Desc"></span>
+          </div>
+        </div>
+
+        <div class="trust-item">
+          <div class="trust-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+            </svg>
+          </div>
+          <div>
+            <strong data-i18n="trust3Title"></strong>
+            <span data-i18n="trust3Desc"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catalog / Shop Section -->
+    <section class="section" id="shop">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow" data-i18n="shopEyebrow"></span>
+            <h2 class="section-title" data-i18n="shopTitle"></h2>
+            <p class="section-subtitle" data-i18n="shopSubtitle"></p>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="filters" id="filterBar" role="tablist"></div>
+          <div class="search-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input type="search" class="search-input" id="searchInput" data-i18n-placeholder="searchPlaceholder" aria-label="Search products" />
+          </div>
+        </div>
+
+        <div class="product-grid" id="productGrid"></div>
+      </div>
+    </section>
+
+    <!-- Brand Story Section -->
+    <section class="section story-section" id="story">
+      <div class="container story-grid">
+        <div class="story-image">
+          <img src="assets/prod_throw.jpg" alt="Lin naturel beige et vert olive" loading="lazy" />
+        </div>
+        <div class="story-text">
+          <span class="eyebrow" data-i18n="storyEyebrow"></span>
+          <h2 class="section-title" data-i18n="storyTitle"></h2>
+          <p data-i18n="storyText"></p>
+          <div class="story-stats">
+            <div>
+              <div class="stat-num" data-i18n="storyStat1Num"></div>
+              <div class="stat-label" data-i18n="storyStat1Label"></div>
+            </div>
+            <div>
+              <div class="stat-num" data-i18n="storyStat2Num"></div>
+              <div class="stat-label" data-i18n="storyStat2Label"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How To Order Section -->
+    <section class="section" id="how">
+      <div class="container">
+        <span class="eyebrow" data-i18n="howEyebrow"></span>
+        <h2 class="section-title" data-i18n="howTitle"></h2>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+                <line x1="3" y1="6" x2="21" y2="6"/>
+                <path d="M16 10a4 4 0 0 1-8 0"/>
+              </svg>
+            </div>
+            <h3 data-i18n="step1Title"></h3>
+            <p data-i18n="step1Desc"></p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+              </svg>
+            </div>
+            <h3 data-i18n="step2Title"></h3>
+            <p data-i18n="step2Desc"></p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+              </svg>
+            </div>
+            <h3 data-i18n="step3Title"></h3>
+            <p data-i18n="step3Desc"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer" id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#top" class="brand">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3c4 2 7 6 7 10a7 7 0 0 1-14 0c0-4 3-8 7-10z"/>
+                <path d="M12 10v11"/>
+              </svg>
+            </span>
+            <span data-brand>TALA</span>
+          </a>
+          <p class="footer-desc" data-i18n="footerDesc"></p>
+        </div>
+
+        <div>
+          <h4 data-i18n="footerLinks"></h4>
+          <ul class="footer-links">
+            <li><a href="#shop" data-i18n="navShop"></a></li>
+            <li><a href="#story" data-i18n="navStory"></a></li>
+            <li><a href="#how" data-i18n="navHow"></a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 data-i18n="footerContact"></h4>
+          <ul class="footer-links">
+            <li><a href="https://wa.me/212648219305" target="_blank" rel="noopener noreferrer">WhatsApp: +212 6 48 21 93 05</a></li>
+            <li><span>Instagram: @tala.living</span></li>
+            <li><span>bonjour@tala-living.ma</span></li>
+            <li><span data-i18n="footerCity">Marrakech, Maroc</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 <strong data-brand>TALA</strong> — <span data-i18n="footerRights"></span></span>
+        <div class="lang-switch" style="background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.16);">
+          <button type="button" class="lang-btn" data-lang="ar" style="color: #e9e0d2;">AR</button>
+          <button type="button" class="lang-btn" data-lang="fr" style="color: #e9e0d2;">FR</button>
+          <button type="button" class="lang-btn" data-lang="en" style="color: #e9e0d2;">EN</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Shared Backdrop -->
+  <div class="backdrop" id="backdrop"></div>
+
+  <!-- Cart Drawer -->
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Panier" role="dialog" aria-modal="true">
+    <div class="drawer-header">
+      <h2 data-i18n="cartTitle"></h2>
+      <button type="button" class="icon-close" id="closeCartBtn" aria-label="Fermer">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div class="shipping-bar" id="shippingBar" style="display:none;">
+      <div id="shippingText"></div>
+      <div class="shipping-track"><div class="shipping-fill" id="shippingFill" style="width:0%"></div></div>
+    </div>
+
+    <div class="drawer-body">
+      <div class="cart-empty" id="cartEmpty">
+        <div class="cart-empty-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+        </div>
+        <h3 data-i18n="cartEmptyTitle"></h3>
+        <p data-i18n="cartEmptyDesc"></p>
+        <button type="button" class="btn btn-olive" id="cartContinueBtn" data-i18n="cartContinue"></button>
+      </div>
+
+      <div id="cartFilled" style="display:none;">
+        <div class="cart-items" id="cartItems"></div>
+
+        <div class="checkout-box">
+          <h3 data-i18n="checkoutTitle"></h3>
+
+          <div class="field">
+            <label for="custName" data-i18n="fieldName"></label>
+            <input type="text" id="custName" data-i18n-placeholder="fieldNamePh" autocomplete="name" />
+          </div>
+
+          <div class="field">
+            <label for="custPhone" data-i18n="fieldPhone"></label>
+            <input type="tel" id="custPhone" data-i18n-placeholder="fieldPhonePh" autocomplete="tel" />
+          </div>
+
+          <div class="field">
+            <label for="custCity" data-i18n="fieldCity"></label>
+            <input type="text" id="custCity" list="moroccoCities" data-i18n-placeholder="fieldCityPh" />
+            <datalist id="moroccoCities"></datalist>
+          </div>
+
+          <div class="field">
+            <label for="custAddress" data-i18n="fieldAddress"></label>
+            <textarea id="custAddress" data-i18n-placeholder="fieldAddressPh"></textarea>
+          </div>
+
+          <div class="form-error" id="formError" role="alert"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="drawer-footer" id="drawerFooter" style="display:none;">
+      <div class="summary-row">
+        <span data-i18n="subtotal"></span>
+        <span id="cartSubtotal">0 DH</span>
+      </div>
+      <div class="summary-row">
+        <span data-i18n="shipping"></span>
+        <span id="cartShipping">35 DH</span>
+      </div>
+      <div class="summary-row total">
+        <span data-i18n="total"></span>
+        <span id="cartTotal">0 DH</span>
+      </div>
+
+      <button type="button" class="btn btn-whatsapp" id="orderWhatsappBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+        </svg>
+        <span data-i18n="orderWhatsappBtn"></span>
+      </button>
+
+      <div class="secondary-actions">
+        <button type="button" class="text-link-btn" id="previewMsgBtn" data-i18n="previewMsgBtn"></button>
+      </div>
+      <p class="demo-hint" data-i18n="demoNotice"></p>
+    </div>
+  </aside>
+
+  <!-- Product Quick-View Modal -->
+  <div class="modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button type="button" class="icon-close modal-close" id="closeProductModal" aria-label="Fermer">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+      <div class="modal-img">
+        <img id="modalImg" src="" alt="" />
+      </div>
+      <div class="modal-content">
+        <div>
+          <h2 id="modalTitle"></h2>
+          <p class="product-sub" id="modalSub" style="margin: 0.35rem 0 0;"></p>
+        </div>
+        <div class="price-wrap">
+          <span class="price" id="modalPrice" style="font-size: 1.35rem;"></span>
+          <span class="price-old" id="modalOldPrice"></span>
+        </div>
+        <p class="modal-desc" id="modalDesc"></p>
+        <ul class="spec-list" id="modalSpecs"></ul>
+        <div class="modal-actions">
+          <div class="qty-control">
+            <button type="button" class="qty-btn" id="modalDec" aria-label="-">−</button>
+            <span class="qty-val" id="modalQtyVal">1</span>
+            <button type="button" class="qty-btn" id="modalInc" aria-label="+">+</button>
+          </div>
+          <button type="button" class="btn btn-primary" id="modalAddBtn" data-i18n="modalAdd"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WhatsApp Message Preview Modal -->
+  <div class="modal" id="msgModal" role="dialog" aria-modal="true">
+    <div class="msg-preview-card">
+      <button type="button" class="icon-close modal-close" id="closeMsgModal" aria-label="Fermer">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+      <h3 data-i18n="previewMsgBtn"></h3>
+      <pre class="msg-box" id="msgPreviewBody"></pre>
+      <div class="msg-actions">
+        <button type="button" class="btn btn-outline" id="copyMsgBtn" data-i18n="copyMsgBtn"></button>
+        <button type="button" class="btn btn-whatsapp" id="sendFromPreviewBtn" style="padding-block: 0.72rem;">
+          <span data-i18n="orderWhatsappBtn"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="20 6 9 17 4 12"/>
+    </svg>
+    <span id="toastText"></span>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
